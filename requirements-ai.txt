@@ -1,0 +1,2 @@
+# Optional AI dependencies; install on top of requirements.txt
+sentence-transformers>=3.0,<6.0
