@@ -22,7 +22,6 @@ async def ensure_vector_store(db: AsyncSession) -> None:
     await db.commit()
 
 async def save_chunks(db: AsyncSession, owner_id: int, document_name: str, chunks: list[str], vectors) -> int:
-    await ensure_vector_store(db)
     for index, (chunk, vector) in enumerate(zip(chunks, vectors)):
         literal = "[" + ",".join(str(float(value)) for value in vector) + "]"
         await db.execute(text("""
@@ -34,7 +33,6 @@ async def save_chunks(db: AsyncSession, owner_id: int, document_name: str, chunk
     return len(chunks)
 
 async def search_chunks(db: AsyncSession, owner_id: int, query_vector, limit: int = 5):
-    await ensure_vector_store(db)
     literal = "[" + ",".join(str(float(value)) for value in query_vector) + "]"
     result = await db.execute(text("""
         SELECT id, document_name, chunk_index, content,
