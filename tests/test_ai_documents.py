@@ -3,7 +3,7 @@ from app.ai.document_parser import extract_text
 from app.ai.rag import answer_with_context
 
 def test_plain_text_resume_parser():
-    parsed = extract_text("resume.txt", b"Python developer\\nFastAPI and PostgreSQL experience")
+    parsed = extract_text("resume.txt", b"Python developer\nFastAPI and PostgreSQL experience")
     assert "Python developer" in parsed
     assert "FastAPI" in parsed
 
