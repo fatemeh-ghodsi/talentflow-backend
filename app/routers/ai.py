@@ -41,7 +41,7 @@ def _chunks(text: str, size: int = 700, overlap: int = 100) -> list[str]:
 
 @router.post("/parse-resume")
 async def parse_resume(file: UploadFile = File(...), current_user: User = Depends(get_current_active_user)):
-    content = await file.read()
+    content = await file.read(MAX_FILE_SIZE + 1)
     try:
         parsed = extract_text(file.filename or "resume.txt", content)
     except (ValueError, RuntimeError) as exc:
