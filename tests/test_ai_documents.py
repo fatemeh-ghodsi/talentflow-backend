@@ -13,12 +13,13 @@ def test_parser_rejects_unsupported_extensions():
         extract_text("resume.exe", b"not a resume")
 
 def test_rag_response_includes_source_provenance():
-    result = asyncio.run(answer_with_context("What skills?", [{
+    matches = [{
         "content": "The candidate has Python and SQL experience.",
         "document_name": "candidate.txt",
         "chunk_index": 2,
         "similarity": 0.87,
-    }])
+    }]
+    result = asyncio.run(answer_with_context("What skills?", matches))
     assert "Python and SQL" in result["answer"]
     assert result["sources"][0]["document"] == "candidate.txt"
     assert result["sources"][0]["chunk"] == 2
