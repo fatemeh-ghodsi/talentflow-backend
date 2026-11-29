@@ -660,3 +660,16 @@ This backend includes practical implementation of:
 ---
 
 ⭐ If you found this project interesting, consider giving it a star.
+
+---
+
+# AI Resume Matching (New)
+
+TalentFlow now includes an explainable hybrid resume-to-job matching engine combining sentence-transformer semantic similarity with transparent skill coverage. It returns an overall relevance score, component scores, matched skills and skill gaps.
+
+- Optional AI dependencies: `pip install -r requirements-ai.txt`
+- Implementation: `app/ai/resume_matching.py`
+- Tests: `pytest -q tests/test_resume_matching.py`
+- Technical details and responsible-use notes: [AI Resume Matching](docs/ai-resume-matching.md)
+
+This is the initial matching foundation. PDF/DOCX parsing, authenticated API integration, persistent vector search and recruiter workflows are not yet implemented.
