@@ -1,27 +1,10 @@
 """PostgreSQL/pgvector storage for document chunks used by semantic retrieval."""
-from __future__ import annotations
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-TABLE_SQL = """
-CREATE TABLE IF NOT EXISTS ai_document_chunks (
-    id BIGSERIAL PRIMARY KEY,
-    owner_id BIGINT NOT NULL,
-    document_name VARCHAR(255) NOT NULL,
-    chunk_index INTEGER NOT NULL,
-    content TEXT NOT NULL,
-    embedding VECTOR(384) NOT NULL,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-)
-"""
-
-async def ensure_vector_store(db: AsyncSession) -> None:
-    await db.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
-    await db.execute(text(TABLE_SQL))
-    await db.execute(text("CREATE INDEX IF NOT EXISTS ix_ai_chunks_owner ON ai_document_chunks (owner_id)"))\n    await db.execute(text("CREATE INDEX IF NOT EXISTS ix_ai_chunks_embedding ON ai_document_chunks USING hnsw (embedding vector_cosine_ops)"))
-    await db.commit()
-
 async def save_chunks(db: AsyncSession, owner_id: int, document_name: str, chunks: list[str], vectors) -> int:
+    if len(chunks) != len(vectors):
+        raise ValueError("Each document chunk must have exactly one embedding.")
     for index, (chunk, vector) in enumerate(zip(chunks, vectors)):
         literal = "[" + ",".join(str(float(value)) for value in vector) + "]"
         await db.execute(text("""
