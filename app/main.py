@@ -6,7 +6,7 @@ from app.routers import (auth, user,profile,company,application,
 education,experience,job,skills,user_skill
 )
 from app.core.exception_handler import global_exception_handler
-from app.routers import admin
+from app.routers import admin, ai
 
 app = FastAPI(
     title="TalentFlow Backend",
@@ -29,6 +29,7 @@ app.include_router(user_skill.router)
 app.include_router(education.router)
 app.include_router(experience.router)
 app.include_router(admin.router)
+app.include_router(ai.router)
 
 
 
