@@ -43,7 +43,7 @@ Open /docs and authenticate using an existing TalentFlow account. All /ai endpoi
 
 ## RAG behavior
 
-The first implementation uses dense vector retrieval and an extractive answer generator. The response includes source document names, chunk numbers and similarity scores. It deliberately does not pretend to generate new facts. The AnswerGenerator interface can later be connected to a hosted or local LLM after credentials, privacy requirements and evaluation criteria are agreed.
+The pipeline uses dense vector retrieval and returns source document names, chunk numbers and similarity scores. By default, answers are extractive. To enable optional grounded generation with the OpenAI API, install the OpenAI dependency (included in requirements-ai.txt) and set OPENAI_API_KEY in the server environment. OPENAI_MODEL is optional and defaults to gpt-4o-mini. When the key is configured, retrieved passages are sent to that provider to draft an answer with source labels. Do not enable this for confidential resumes unless your data-protection and provider arrangements permit it.
 
 Each chunk is associated with the authenticated user's ID. Retrieval filters by that owner ID so one user's indexed documents are not returned to another user.
 
@@ -59,6 +59,6 @@ The ranking-metric tests and resume-matching tests use deterministic fixtures. F
 
 - Scanned PDFs require OCR; this parser handles text-based PDFs.
 - The skill vocabulary is a transparent starter taxonomy, not a complete multilingual ontology.
-- The default RAG answer is extractive. No external LLM provider or API key is configured.
+- Without OPENAI_API_KEY, RAG uses extractive answers. With the key configured, retrieved document passages are sent to the configured OpenAI model.
 - PostgreSQL must have permission to enable the pgvector extension.
 - Resume relevance scores are decision-support signals only. Human review is required; protected attributes must not be used.
