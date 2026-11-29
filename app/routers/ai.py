@@ -79,7 +79,7 @@ async def ask_documents(payload: QuestionRequest, current_user: User = Depends(g
         matches = await search_chunks(db, current_user.id, vector, payload.top_k)
     except Exception as exc:
         raise HTTPException(status_code=503, detail="Semantic retrieval is unavailable. Check model and pgvector setup.") from exc
-    return answer_with_context(payload.question, matches)
+    return await answer_with_context(payload.question, matches)
 
 
 @router.post("/match-file")
