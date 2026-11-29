@@ -21,7 +21,7 @@ class ResumeMatchResult:
         return asdict(self)
 
 def _normalise(text: str) -> str:
-    return re.sub(r"\s+, " ", text.lower()).strip()
+    return re.sub(r"\s+", " ", text.lower()).strip()
 
 def extract_skills(text: str, taxonomy: Sequence[str] = SKILL_TAXONOMY) -> list[str]:
     """Extract known skills using phrase boundaries to avoid substring matches."""
