@@ -698,4 +698,4 @@ uvicorn app.main:app --reload
 
 See [AI quick start](docs/ai-quickstart.md) for API usage and limitations, and [matching design](docs/ai-resume-matching.md) for the scoring approach.
 
-All AI endpoints require authentication. The RAG baseline returns retrieved passages with sources; it does not claim to be an LLM-generated answer. Scanned-PDF OCR and an external LLM provider are not included yet.
+All AI endpoints require authentication. RAG returns source-grounded passages by default and supports optional OpenAI generation when OPENAI_API_KEY is configured. Scanned-PDF OCR is not included.
