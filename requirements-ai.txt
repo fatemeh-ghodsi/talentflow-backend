@@ -1,0 +1,7 @@
+# Optional dependencies for semantic AI, document parsing and tests
+sentence-transformers>=3.0,<6.0
+pypdf>=5.0,<7.0
+python-docx>=1.1,<2.0
+pgvector>=0.3,<1.0
+pytest>=8.0,<10.0
+openai>=1.30,<3.0

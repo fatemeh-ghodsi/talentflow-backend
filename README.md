@@ -660,3 +660,42 @@ This backend includes practical implementation of:
 ---
 
 ⭐ If you found this project interesting, consider giving it a star.
+
+---
+
+# AI Resume Matching (New)
+
+TalentFlow now includes an explainable hybrid resume-to-job matching engine combining sentence-transformer semantic similarity with transparent skill coverage. It returns an overall relevance score, component scores, matched skills and skill gaps.
+
+- Optional AI dependencies: `pip install -r requirements-ai.txt`
+- Implementation: `app/ai/resume_matching.py`
+- Tests: `pytest -q tests/test_resume_matching.py`
+- Technical details and responsible-use notes: [AI Resume Matching](docs/ai-resume-matching.md)
+
+This is the initial matching foundation. PDF/DOCX parsing, authenticated API integration, persistent vector search and recruiter workflows are not yet implemented.
+
+
+## AI Engineering Capabilities
+
+TalentFlow includes an optional AI module for explainable resume matching and document retrieval.
+
+- Hybrid matching: sentence-transformer semantic similarity plus transparent skill coverage.
+- Resume parsing: text-based PDF, DOCX and TXT extraction.
+- Authenticated FastAPI endpoints for text matching and uploaded resume matching.
+- Semantic document indexing and retrieval with PostgreSQL + pgvector.
+- Extractive RAG responses with document/chunk provenance.
+- Offline ranking metrics: Precision@K, Recall@K and Mean Reciprocal Rank.
+- Automated Python CI workflow and deterministic unit tests.
+
+### AI setup
+
+```bash
+pip install -r requirements-ai.txt
+docker compose up -d
+alembic upgrade head
+uvicorn app.main:app --reload
+```
+
+See [AI quick start](docs/ai-quickstart.md) for API usage and limitations, and [matching design](docs/ai-resume-matching.md) for the scoring approach.
+
+All AI endpoints require authentication. RAG returns source-grounded passages by default and supports optional OpenAI generation when OPENAI_API_KEY is configured. Scanned-PDF OCR is not included.
