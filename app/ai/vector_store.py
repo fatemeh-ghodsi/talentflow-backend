@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS ai_document_chunks (
 async def ensure_vector_store(db: AsyncSession) -> None:
     await db.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
     await db.execute(text(TABLE_SQL))
-    await db.execute(text("CREATE INDEX IF NOT EXISTS ix_ai_chunks_owner ON ai_document_chunks (owner_id)"))
+    await db.execute(text("CREATE INDEX IF NOT EXISTS ix_ai_chunks_owner ON ai_document_chunks (owner_id)"))\n    await db.execute(text("CREATE INDEX IF NOT EXISTS ix_ai_chunks_embedding ON ai_document_chunks USING hnsw (embedding vector_cosine_ops)"))
     await db.commit()
 
 async def save_chunks(db: AsyncSession, owner_id: int, document_name: str, chunks: list[str], vectors) -> int:
