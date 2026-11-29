@@ -23,16 +23,16 @@ def extract_text(filename: str, content: bytes) -> str:
         except ImportError as exc:
             raise RuntimeError("Install resume parsing dependencies from requirements-ai.txt") from exc
         reader = PdfReader(BytesIO(content))
-        text = "\\n".join(page.extract_text() or "" for page in reader.pages)
+        text = "\n".join(page.extract_text() or "" for page in reader.pages)
     else:
         try:
             from docx import Document
         except ImportError as exc:
             raise RuntimeError("Install resume parsing dependencies from requirements-ai.txt") from exc
         document = Document(BytesIO(content))
-        text = "\\n".join(paragraph.text for paragraph in document.paragraphs)
+        text = "\n".join(paragraph.text for paragraph in document.paragraphs)
 
-    cleaned = "\\n".join(line.strip() for line in text.splitlines() if line.strip())
+    cleaned = "\n".join(line.strip() for line in text.splitlines() if line.strip())
     if not cleaned:
         raise ValueError("No readable text found. Scanned PDFs need OCR, which is not enabled yet.")
     return cleaned
