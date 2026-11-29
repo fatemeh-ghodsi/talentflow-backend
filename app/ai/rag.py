@@ -10,7 +10,7 @@ class ExtractiveAnswerGenerator:
     def generate(self, question: str, contexts: Sequence[str]) -> str:
         if not contexts:
             return "I could not find relevant information in the indexed documents."
-        return "\\n\\n".join(contexts[:3])
+        return "\n\n".join(contexts[:3])
 
 def answer_with_context(question: str, matches: Sequence[dict], generator: AnswerGenerator | None = None) -> dict:
     contexts = [item["content"] for item in matches]
