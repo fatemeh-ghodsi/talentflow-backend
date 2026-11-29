@@ -1,3 +1,4 @@
+import asyncio
 import pytest
 from app.ai.document_parser import extract_text
 from app.ai.rag import answer_with_context
@@ -12,7 +13,7 @@ def test_parser_rejects_unsupported_extensions():
         extract_text("resume.exe", b"not a resume")
 
 def test_rag_response_includes_source_provenance():
-    result = answer_with_context("What skills?", [{
+    result = asyncio.run(answer_with_context("What skills?", [{
         "content": "The candidate has Python and SQL experience.",
         "document_name": "candidate.txt",
         "chunk_index": 2,
@@ -24,5 +25,5 @@ def test_rag_response_includes_source_provenance():
     assert result["mode"] == "extractive"
 
 def test_rag_handles_no_retrieved_context():
-    result = answer_with_context("Unknown question", [])
+    result = asyncio.run(answer_with_context("Unknown question", []))
     assert "could not find relevant information" in result["answer"]
