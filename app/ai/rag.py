@@ -11,7 +11,7 @@ class ExtractiveAnswerGenerator:
     async def generate(self, question: str, contexts: Sequence[str]) -> str:
         if not contexts:
             return "I could not find relevant information in the indexed documents."
-        return "\\n\\n".join(contexts[:3])
+        return "\n\n".join(contexts[:3])
 
 class OpenAIAnswerGenerator:
     """Optional hosted LLM adapter, enabled only when OPENAI_API_KEY is configured."""
@@ -24,13 +24,13 @@ class OpenAIAnswerGenerator:
         self.model = model
 
     async def generate(self, question: str, contexts: Sequence[str]) -> str:
-        evidence = "\\n\\n".join(f"[Source {i}] {item}" for i, item in enumerate(contexts, start=1))
+        evidence = "\n\n".join(f"[Source {i}] {item}" for i, item in enumerate(contexts, start=1))
         response = await self.client.chat.completions.create(
             model=self.model,
             temperature=0,
             messages=[
                 {"role": "system", "content": "Answer using only the supplied evidence. If it does not contain the answer, say so. Cite evidence using [Source N]. Do not infer protected or sensitive personal attributes."},
-                {"role": "user", "content": f"Question: {question}\\n\\nEvidence:\\n{evidence}"},
+                {"role": "user", "content": f"Question: {question}\n\nEvidence:\n{evidence}"},
             ],
         )
         return response.choices[0].message.content or "No answer was generated."
